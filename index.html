@@ -70,7 +70,7 @@ input.bad{border-color:var(--bad);animation:shake .4s}
 .kids+.card{margin-top:12px}
 .foot{text-align:center;color:var(--mut);font-size:.75rem;margin-top:22px}
 .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:2px}.bar i{display:block;height:100%;border-radius:99px;transition:width .8s}.ex{padding:10px 0;border-bottom:1px solid var(--line)}.ex:last-child{border:0}.exs{padding:12px;border-radius:14px;margin-bottom:8px;text-align:center;font-weight:700;background:rgba(129,140,248,.14);color:var(--p1l)}</style>
-</head>
+<link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="عليم الوالد"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head>
 <body>
 <div id="bgFx"><i></i><i></i><i></i></div>
 <div class="wrap">
@@ -112,7 +112,7 @@ input.bad{border-color:var(--bad);animation:shake .4s}
     <button class="main" onclick="refresh()"><i class="fa-solid fa-rotate"></i> تحديث البيانات</button>
     <button class="ghost" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> خروج / طالب آخر</button>
   </div>
-  <p class="foot">© منصة عليم · أ/ عبد الرحمن الحصاوي · <a href="index.html" style="color:inherit">الرئيسية</a></p>
+  <p class="foot">© منصة عليم · أ/ عبد الرحمن الحصاوي</p>
 </div>
 
 <script>
@@ -215,5 +215,5 @@ async function stopScan(){
 $('code').addEventListener('keydown',e=>{if(e.key==='Enter')go($('code').value)});
 try{const sid=localStorage.getItem('parent_sid');if(sid)go(sid)}catch(e){}
 </script>
-</body>
+<script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script></body>
 </html>
