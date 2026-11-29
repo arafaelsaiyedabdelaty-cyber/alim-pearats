@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon-48.png"><meta name="theme-color" content="#061820">
+<title>بوابة ولي الأمر - منصة عليم</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+:root{--line:rgba(255,255,255,.09);--ink:#0b0a24;--bg1:#312e81;--bg2:#1e1b4b;--blob2:#7c3aed;--p1:#818cf8;--p1l:#c7d2fe;--p1d:#4f46e5;--p2:#7c3aed;--acc:#f2b84b;--acc2:#e8913a;--glass:22,20,64;--tx:#e8f3f5;--mut:#8aa6ad;--ok:#34d399;--bad:#fb7185}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--ink);color:var(--tx);font-family:'Cairo',sans-serif;min-height:100%}
+#bgFx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(120% 80% at 80% -10%,var(--bg1),transparent 60%),radial-gradient(90% 70% at 0 100%,var(--bg2),transparent 60%),var(--ink)}
+#bgFx::before{content:"";position:absolute;inset:0;opacity:.5;background-image:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1.2px);background-size:30px 30px;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 30%,#000 10%,transparent 75%)}
+#bgFx i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.38;animation:drift 22s ease-in-out infinite alternate}
+#bgFx i:nth-child(1){width:46vmax;height:46vmax;background:var(--p1d);top:-14vmax;right:-10vmax}
+#bgFx i:nth-child(2){width:40vmax;height:40vmax;background:var(--blob2);bottom:-16vmax;left:-12vmax;animation-duration:28s}
+#bgFx i:nth-child(3){width:26vmax;height:26vmax;background:var(--acc);opacity:.14;top:42%;left:38%;animation-duration:34s}
+@keyframes drift{to{transform:translate3d(6vmax,4vmax,0) scale(1.15)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.wrap{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 22px) 16px calc(env(safe-area-inset-bottom) + 40px)}
+.logo img{width:100%;height:100%;object-fit:cover;display:none}
+.brand{text-align:center;animation:rise .6s both}
+.logo{width:96px;height:96px;margin:0 auto 12px;border-radius:26px;overflow:hidden;display:grid;place-items:center;font-size:2rem;color:#2a1a02;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 14px 34px -10px rgba(242,184,75,.6),inset 0 1px 0 rgba(255,255,255,.4)}
+h1{font-weight:900;font-size:1.7rem;background:linear-gradient(90deg,#fff,var(--p1l) 60%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:.9rem}
+.card{background:rgba(var(--glass),.62);border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:18px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 40px -22px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.06);animation:rise .6s .1s both}
+.fld{position:relative}.fld i{position:absolute;inset-inline-start:16px;top:50%;transform:translateY(-50%);color:var(--p1l)}
+input{width:100%;background:rgba(10,9,36,.6);border:1px solid var(--line);color:#fff;border-radius:14px;padding:15px 14px;font:700 1.1rem Cairo;text-align:center;letter-spacing:1px;direction:ltr;transition:.2s}
+input:focus{outline:none;border-color:var(--p1);box-shadow:0 0 0 3px rgba(129,140,248,.2)}
+button{font:700 1rem Cairo;border:0;border-radius:14px;padding:14px;cursor:pointer;width:100%;margin-top:10px;display:flex;gap:8px;align-items:center;justify-content:center;transition:transform .15s,filter .2s}
+button:active{transform:scale(.97)}button:hover{filter:brightness(1.1)}
+.main{background:linear-gradient(135deg,var(--p1d),var(--p2));color:#fff;box-shadow:0 10px 24px -10px rgba(129,140,248,.7)}
+.alt{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#2a1a02;box-shadow:0 10px 24px -10px rgba(242,184,75,.6)}
+.ghost{background:rgba(255,255,255,.07);color:var(--tx);border:1px solid var(--line)}
+#reader{border-radius:16px;overflow:hidden;margin-top:12px;border:0}#reader.on{border:2px solid rgba(129,140,248,.45);box-shadow:0 0 0 6px rgba(129,140,248,.08)}
+.err{color:var(--bad);text-align:center;margin-top:12px;font-weight:600;min-height:1.2em;font-size:.9rem}
+.prof{display:flex;align-items:center;gap:14px}
+.av{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font:900 1.6rem Cairo;color:#fff;background:linear-gradient(135deg,var(--p1d),var(--p2));box-shadow:0 0 0 4px rgba(129,140,248,.18);flex:none}
+.name{font-size:1.25rem;font-weight:900;line-height:1.3}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.chip{background:rgba(129,140,248,.14);color:var(--p1l);padding:2px 11px;border-radius:99px;font-size:.78rem;font-weight:700}
+.chip.g{background:rgba(242,184,75,.15);color:var(--acc)}
+.today{margin-top:16px;padding:13px;border-radius:14px;text-align:center;font-weight:700;border:1px solid var(--line);background:rgba(255,255,255,.05)}
+.today.ok{background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.3);color:var(--ok)}.today.bad{background:rgba(251,113,133,.12);border-color:rgba(251,113,133,.3);color:var(--bad)}.today.ex{background:rgba(242,184,75,.12);border-color:rgba(242,184,75,.3);color:var(--acc)}
+.ring{display:flex;align-items:center;gap:18px;margin-top:16px}
+.ring svg{width:104px;height:104px;transform:rotate(-90deg);flex:none}
+.ring .t{stroke:rgba(255,255,255,.1)}.ring .v{stroke:url(#gr);stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.2,.7,.2,1)}
+.ring b{font-size:1.9rem;font-weight:900;display:block}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+.k{position:relative;overflow:hidden;border-radius:16px;padding:14px;border:1px solid var(--line);background:rgba(var(--glass),.62)}
+.k::after{content:"";position:absolute;inset-inline-end:-14px;top:-14px;width:56px;height:56px;border-radius:50%;background:var(--c);opacity:.18;filter:blur(6px)}
+.k i{color:var(--c);font-size:1.05rem}.k b{display:block;font-size:1.8rem;font-weight:900;margin-top:4px}.k span{font-size:.78rem;color:var(--mut)}
+.ttl{font-weight:900;margin-bottom:6px;display:flex;align-items:center;gap:8px}.ttl i{color:var(--p1l)}
+.mon{margin:14px 0 2px;font-size:.8rem;font-weight:700;color:var(--acc)}
+.row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);gap:8px}.row:last-child{border:0}
+.d{font-weight:600;font-size:.92rem}
+.b{padding:3px 10px;border-radius:9px;font-size:.76rem;font-weight:700;margin-inline-start:5px;white-space:nowrap}
+.p{background:rgba(52,211,153,.16);color:var(--ok)}.a{background:rgba(251,113,133,.16);color:var(--bad)}.e,.m{background:rgba(242,184,75,.16);color:var(--acc)}.u{background:rgba(255,255,255,.08);color:var(--mut)}
+.hide{display:none!important}
+input.bad{border-color:var(--bad);animation:shake .4s}
+@keyframes shake{25%{transform:translateX(7px)}75%{transform:translateX(-7px)}}
+.kids{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.kids:empty{display:none}
+.kid{width:auto;margin:0;padding:9px 16px;border-radius:99px;font-size:.9rem;background:rgba(255,255,255,.07);color:var(--tx);border:1px solid var(--line)}
+.kid.on{background:linear-gradient(135deg,var(--p1d),var(--p2));color:#fff;border-color:transparent}
+.kids+.card{margin-top:12px}
+.foot{text-align:center;color:var(--mut);font-size:.75rem;margin-top:22px}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:2px}.bar i{display:block;height:100%;border-radius:99px;transition:width .8s}.ex{padding:10px 0;border-bottom:1px solid var(--line)}.ex:last-child{border:0}.exs{padding:12px;border-radius:14px;margin-bottom:8px;text-align:center;font-weight:700;background:rgba(129,140,248,.14);color:var(--p1l)}</style>
+</head>
+<body>
+<div id="bgFx"><i></i><i></i><i></i></div>
+<div class="wrap">
+  <div class="brand">
+    <div class="logo"><img src="logo.png" alt="عليم" onload="this.style.display='block';this.nextElementSibling.style.display='none'" onerror="this.remove()"><i class="fa-solid fa-graduation-cap"></i></div>
+    <h1>منصة عليم</h1>
+    <p class="sub">بوابة ولي الأمر · تابع حضور الطالب وحصصه</p>
+  </div>
+
+  <div id="login" class="card">
+    <div class="fld"><i class="fa-solid fa-phone"></i><input id="code" inputmode="tel" placeholder="رقم هاتف ولي الأمر" autocomplete="off"></div>
+    <button class="main" onclick="go(code.value)"><i class="fa-solid fa-magnifying-glass"></i> عرض بيانات الطالب</button>
+    <button class="alt" onclick="scan()"><i class="fa-solid fa-qrcode"></i> مسح الباركود بالكاميرا</button>
+    <div id="reader"></div>
+    <button id="stopBtn" class="ghost hide" onclick="stopScan()"><i class="fa-solid fa-xmark"></i> إغلاق الكاميرا</button>
+    <div class="err" id="err"></div>
+  </div>
+
+  <div id="view" class="hide">
+    <div id="kids" class="kids"></div>
+    <div class="card">
+      <div class="prof"><div class="av" id="av"></div><div><div class="name" id="sName"></div>
+        <div class="chips"><span class="chip g" id="sClass"></span><span class="chip" id="sId"></span></div></div></div>
+      <div class="today" id="today"></div>
+      <div class="ring">
+        <svg viewBox="0 0 100 100"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#818cf8"/><stop offset="1" stop-color="#f2b84b"/></linearGradient></defs>
+          <circle class="t" cx="50" cy="50" r="42" fill="none" stroke-width="10"/><circle class="v" id="rv" cx="50" cy="50" r="42" fill="none" stroke-width="10" stroke-dasharray="263.9" stroke-dashoffset="263.9"/></svg>
+        <div><b id="pct">—</b><span class="sub">نسبة الحضور من إجمالي الحصص</span></div>
+      </div>
+      <div class="grid">
+        <div class="k" style="--c:#34d399"><i class="fa-solid fa-circle-check"></i><b id="kP">0</b><span>حصص حضرها</span></div>
+        <div class="k" style="--c:#fb7185"><i class="fa-solid fa-circle-xmark"></i><b id="kA">0</b><span>حصص غاب عنها</span></div>
+        <div class="k" style="--c:#f2b84b"><i class="fa-solid fa-wallet"></i><b id="kPaid">0</b><span>حصص مدفوعة</span></div>
+        <div class="k" style="--c:#0ea5e9"><i class="fa-solid fa-clock"></i><b id="kUnp">0</b><span>حضر ولم يدفع</span></div>
+      </div>
+    </div>
+    <div class="card"><div class="ttl"><i class="fa-solid fa-calendar-days"></i> سجل الحصص</div><div id="log"></div></div>
+    <div class="card"><div class="ttl"><i class="fa-solid fa-clipboard-check"></i> نتائج الاختبارات</div><div id="exams"></div></div>
+    <button class="main" onclick="refresh()"><i class="fa-solid fa-rotate"></i> تحديث البيانات</button>
+    <button class="ghost" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> خروج / طالب آخر</button>
+  </div>
+  <p class="foot">© منصة عليم · أ/ عبد الرحمن الحصاوي · <a href="index.html" style="color:inherit">الرئيسية</a></p>
+</div>
+
+<script>
+firebase.initializeApp({apiKey:"",authDomain:"aleem-in-arabic.firebaseapp.com",databaseURL:"https://aleem-in-arabic-default-rtdb.firebaseio.com",projectId:"aleem-in-arabic",appId:""});
+const root=firebase.database().ref('school_system/data');
+const $=id=>document.getElementById(id);
+const san=r=>String(r==null?'':r).trim().replace(/[.#$\[\]\/\\'"`<>\s]+/g,'_');
+const norm=r=>san(String(r==null?'':r).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).toLowerCase();
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const arr=v=>!v?[]:Array.isArray(v)?v.filter(Boolean):Object.values(v);
+const DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+let current=null,qr=null,busy=false;
+function today(){const d=new Date(),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`}
+const dt=s=>new Date(s+'T00:00:00');
+
+const ph=r=>String(r==null?'':r).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\D/g,'').slice(-10);
+function fail(){const c=$('code');c.classList.remove('bad');void c.offsetWidth;c.classList.add('bad');setTimeout(()=>c.classList.remove('bad'),600)}
+async function go(raw){
+  raw=String(raw==null?'':raw).trim();
+  if(!raw)return fail();
+  if(busy)return;busy=true;
+  try{
+    await stopScan();
+    const [st,cl]=await Promise.all([root.child('students').once('value'),root.child('classes').once('value')]);
+    const list=arr(st.val());
+    let kids=list.filter(x=>norm(x.id)===norm(raw));
+    const p=ph(raw);
+    if(!kids.length&&p.length>=9)kids=list.filter(x=>x.parentPhone&&ph(x.parentPhone)===p);
+    if(!kids.length){fail();return}
+    const cmap={};arr(cl.val()).forEach(c=>cmap[c.id]=c.name);
+    const at=(await root.child('attendance').orderByKey().limitToLast(150).once('value')).val()||{};
+    current={kids,idx:0,cmap,at,raw};
+    try{localStorage.setItem('parent_sid',raw)}catch(e){}
+    render();
+  }catch(e){console.error(e);fail()}
+  finally{busy=false}
+}
+function pick(i){current.idx=i;render()}
+
+function render(){
+  const {kids,idx,at}=current,s=kids[idx],cls=current.cmap[s.classId]||'';let P=0,A=0,E=0,paid=0,unp=0,rows=[];
+  Object.keys(at).sort().reverse().forEach(d=>{
+    const r=(at[d]||{})[s.classId]&&at[d][s.classId][s.id];if(!r)return;
+    if(r.status==='حاضر'){P++;r.paid?paid++:unp++}else if(r.status==='غائب')A++;else if(r.status==='معفى')E++;
+    rows.push([d,r]);
+  });
+  $('kids').innerHTML=kids.length>1?kids.map((k,i)=>`<button class="kid ${i===idx?'on':''}" onclick="pick(${i})">${esc(k.name)}</button>`).join(''):'';
+  $('login').classList.add('hide');$('view').classList.remove('hide');window.scrollTo(0,0);
+  $('sName').textContent=s.name;$('av').textContent=(s.name||'?').trim().charAt(0);
+  $('sClass').textContent=cls||'—';$('sId').textContent='#'+s.id;
+  $('kP').textContent=P;$('kA').textContent=A;$('kPaid').textContent=paid;$('kUnp').textContent=unp;
+  const tot=P+A,pct=tot?Math.round(P/tot*100):0;
+  $('pct').textContent=tot?pct+'%':'—';
+  $('rv').style.strokeDashoffset=263.9*(1-pct/100);
+  const t=rows.find(x=>x[0]===today()),el=$('today');
+  if(!t){el.className='today';el.innerHTML='<i class="fa-regular fa-clock"></i> اليوم: لا يوجد تسجيل بعد'}
+  else if(t[1].status==='حاضر'){el.className='today ok';el.innerHTML='<i class="fa-solid fa-circle-check"></i> اليوم: حضر'+(t[1].paid?' — تم الدفع':' — لم يتم الدفع')}
+  else if(t[1].status==='غائب'){el.className='today bad';el.innerHTML='<i class="fa-solid fa-circle-xmark"></i> اليوم: غائب'}
+  else{el.className='today ex';el.innerHTML='<i class="fa-solid fa-star"></i> اليوم: معفى'}
+  let last='',h='';
+  rows.forEach(([d,r])=>{
+    const D=dt(d),m=MON[D.getMonth()]+' '+D.getFullYear();
+    if(m!==last){h+=`<div class="mon">${m}</div>`;last=m}
+    const sb=r.status==='حاضر'?'<span class="b p">حاضر</span>':r.status==='غائب'?'<span class="b a">غائب</span>':'<span class="b e">معفى</span>';
+    const pb=r.status==='حاضر'?(r.paid?'<span class="b m">تم الدفع</span>':'<span class="b u">لم يدفع</span>'):'';
+    h+=`<div class="row"><span class="d">${esc(DAYS[D.getDay()])} ${D.getDate()}/${D.getMonth()+1}</span><span>${sb}${pb}</span></div>`;
+  });
+  $('log').innerHTML=h||'<p class="sub" style="padding:10px 0">لا توجد حصص مسجلة بعد.</p>';
+  loadExams(s);
+}
+async function loadExams(s){
+  const box=$('exams');box.innerHTML='<p class="sub" style="padding:10px 0">جارٍ التحميل…</p>';
+  try{
+    const db=firebase.database(),qz=(await db.ref('live/quizzes/'+s.classId).once('value')).val()||{};
+    const keys=Object.keys(qz).sort((a,b)=>(qz[b].t||0)-(qz[a].t||0));
+    if(!keys.length){box.innerHTML='<p class="sub" style="padding:10px 0">لا توجد اختبارات بعد.</p>';return}
+    const rs=await Promise.all(keys.map(k=>db.ref('live/results/'+k+'/'+s.id).once('value').then(x=>x.val())));
+    let tot=0,got=0,h='';
+    keys.forEach((k,i)=>{const r=rs[i],q=qz[k],d=q.t?new Date(q.t):null,ds=d?d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear():'';
+      if(!r){h+=`<div class="ex"><div class="row" style="border:0;padding:0"><span class="d">${esc(q.title)}<br><small class="sub">${ds}</small></span><span class="b u">لم يُحل بعد</span></div></div>`;return}
+      const pc=r.n?Math.round(100*r.s/r.n):0,pend=(r.e&&r.e.length)?r.e.length-Object.keys(r.eg||{}).length:0;tot+=r.n;got+=r.s;
+      h+=`<div class="ex"><div class="row" style="border:0;padding:0 0 6px"><span class="d">${esc(q.title)}<br><small class="sub">${ds}</small></span><span class="b ${pc>=60?'p':'a'}">${r.s} / ${r.n} · ${pc}%</span></div><div class="bar"><i style="width:${pc}%;background:${pc>=85?'var(--ok)':pc>=60?'var(--p1)':'var(--bad)'}"></i></div>${pend>0?`<div class="sub" style="font-size:.75rem;margin-top:5px">⏳ ${pend} سؤال مقالي بانتظار تصحيح المدرس</div>`:''}</div>`});
+    const avg=tot?Math.round(100*got/tot):null;
+    box.innerHTML=(avg!==null?`<div class="exs">المستوى العام في الاختبارات: ${avg}% ${avg>=85?'🌟 ممتاز':avg>=60?'👍 جيد':'⚠️ يحتاج متابعة'}</div>`:'')+h;
+  }catch(e){box.innerHTML='<p class="sub">تعذر تحميل النتائج</p>'}
+}
+function refresh(){if(current)go(current.raw)}
+function logout(){current=null;try{localStorage.removeItem('parent_sid')}catch(e){}$('view').classList.add('hide');$('login').classList.remove('hide');$('code').value=''}
+async function scan(){
+  try{qr=new Html5Qrcode('reader');$('reader').classList.add('on');
+    await qr.start({facingMode:'environment'},{fps:10,qrbox:{width:240,height:160}},txt=>{if(navigator.vibrate)navigator.vibrate(150);go(txt)},()=>{});
+    $('stopBtn').classList.remove('hide');
+  }catch(e){qr=null;$('reader').classList.remove('on')}
+}
+async function stopScan(){
+  if(qr){try{await qr.stop()}catch(e){}try{qr.clear()}catch(e){}qr=null}
+  $('reader').classList.remove('on');$('stopBtn').classList.add('hide');
+}
+$('code').addEventListener('keydown',e=>{if(e.key==='Enter')go($('code').value)});
+try{const sid=localStorage.getItem('parent_sid');if(sid)go(sid)}catch(e){}
+</script>
+</body>
+</html>
